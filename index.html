@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Hora de brincar</title>
 <meta name="claude:search" content="Coletânea de 13 jogos infantis de toque para crianças pequenas, em português: estourar bolhas, fazendinha com sons, esconde-esconde de bichos, pintura com o dedo, xilofone, dar comida, encaixar formas, caminhão de bombeiro, corrida desviando de bichos, cozinha de montar o prato, montar o rosto, basquete e encaixe de letras e números. Menu ilustrado com figuras grandes, sem placar nem texto para ler. Toddler games, baby games.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#5cc3f2">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes">
@@ -620,7 +620,7 @@ function cozinha(){
         const corte=I.how==='corta'?p:I.how==='frita'&&p<.42?p/.42:null;sn-=dt;
         if(corte!==null){const c=Math.floor(corte*1.12*6+.5);if(c!==cut&&c<=6){cut=c;noise(.06,1900,.7);tone([[0,320],[.05,160]],{type:'triangle',vol:.3})}}
         else if(sn<=0){if(I.how==='panela'){sn=.13;const f=R(220,420);tone([[0,f],[.07,f*1.7]],{vol:.16})}else{sn=.1;noise(.22,R(3500,6500),.22,0,.8)}}
-        if(p>=1){cozinha.now=null;fogao.style.display='none';const q=SLOT[noPrato.length];prato.firstChild.insertAdjacentHTML('beforeend',`<svg x="${q[0]-57}" y="${q[1]-57}" width="114" height="114" viewBox="0 0 100 100">${I.ok}</svg>`);noPrato.push(o.k);S.ok();again(prato.firstChild,'hop');burst(G0.px,G0.py,14);say(I.f,100);
+        if(p>=1){cozinha.now=null;fogao.style.display='none';const q=SLOT[noPrato.length];prato.firstChild.insertAdjacentHTML('beforeend',`<svg x="${q[0]-57}" y="${q[1]-57}" width="114" height="114" viewBox="0 0 100 100">${I.ok}</svg>`);noPrato.push(o.k);S.ok();burst(G0.px+(q[0]-150)/300*G0.ps,G0.py+(q[1]-150)/300*G0.ps,14);say(I.f,100);
           if(noPrato.length>=5){later(()=>{party();say('O prato ficou pronto!',300);its.forEach(q=>q.e.dataset.off=1)},1300);later(()=>comer(noPrato),4300)}else lock=0}})}
     its.forEach(o=>drag(o.e,{x:()=>o.x,y:()=>o.y,grab(){tone([[0,400],[.08,600]],{vol:.2})},move(x,y){o.set(x,y)},drop(tap){if(!lock&&noPrato.length<5&&(perto(o)||tap))preparar(o);else{o.e.classList.add('back');o.set(o.hx,o.hy)}}}));
     naTela(lay);say('Coloca a comida no prato!',400)}
