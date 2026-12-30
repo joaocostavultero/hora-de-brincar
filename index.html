@@ -156,8 +156,8 @@ function load(){for(const k in REC){const b=Uint8Array.from(atob(REC[k]),c=>c.ch
 function play(k,at=0,vol=1){const go=()=>{if(!ac||!BUF[k])return;if(k!=='tambor'&&ON[k])try{ON[k].stop()}catch(e){}const n=ac.createBufferSource(),g=ac.createGain();n.buffer=BUF[k];g.gain.value=vol;n.connect(g);g.connect(master);n.start(ac.currentTime+at);ON[k]=n};if(ac&&!BUF[k])later(go,250);else go()}
 const hush=()=>{for(const k in ON)try{ON[k].stop()}catch(e){}};
 const DUR={vaca:2000,porco:820,ovelha:1200,galo:1700,gato:800,cachorro:1030,pato:1350,cavalo:1350,macaco:1900,coruja:2500,leao:2300,sapo:1420,abelha:2200,passaro:2050},VOZ=Object.fromEntries(Object.keys(DUR).map(k=>[k,at=>play(k,at)]));
-let ptv;
-function say(t,wait=0){later(()=>{try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';ptv=ptv||s.getVoices().find(v=>/^pt.BR/i.test(v.lang));if(ptv)u.voice=ptv;u.rate=.9;u.pitch=1.25;s.speak(u)}catch(e){}},wait)}
+// voz falada desligada a pedido: os jogos usam só os sons e as gravações
+function say(){}
 
 /* ---------- desenhos ---------- */
 const eye=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#23233a"/><circle cx="${x+2.5}" cy="${y-3}" r="${r*.35}" fill="#fff"/>`;
@@ -739,10 +739,10 @@ const G=[
 $('#grid').innerHTML=G.map((g,i)=>`<button id="g${i}" style="background:${g[1]}">${g[3]}<span>${g[0]}</span></button>`).join('');
 function open(i){if($('#home').hidden)return;audio();S.ok();alive++;$('#home').hidden=true;$('#play').hidden=false;stage.style.background='';G[i][2]();loop(dt=>{bits=bits.filter(b=>{b.l-=dt;if(b.l<=0){b.e.remove();return false}b.vy+=700*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=300*dt;at(b.e,b.x-9,b.y-9,` rotate(${b.r}deg) scale(${Math.min(1,b.l*2)})`);return true})})}
 G.forEach((_,i)=>$('#g'+i).addEventListener('click',()=>open(i)));
-function close(){alive++;bag.forEach(f=>f());bag=[];bits=[];hush();try{speechSynthesis.cancel()}catch(e){}
+function close(){alive++;bag.forEach(f=>f());bag=[];bits=[];hush();
   const n=stage.cloneNode(false);stage.replaceChildren();n.remove();$('#play').hidden=true;$('#home').hidden=false}
 $('#exit').addEventListener('click',close);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){try{speechSynthesis.cancel()}catch(e){}if(ac)ac.suspend().catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ac)ac.suspend().catch(()=>{})}});
 for(const v of['contextmenu','gesturestart','dblclick','selectstart'])addEventListener(v,e=>e.preventDefault());
 addEventListener('touchmove',e=>{if(!$('#play').hidden)e.preventDefault()},{passive:false});
 }
