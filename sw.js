@@ -1,5 +1,5 @@
 // Guarda o app no celular para funcionar sem internet. Com internet, busca a versão nova primeiro.
-const CACHE='brincar-v13',ARQ=['./','manifest.webmanifest','icone-192.png','icone-512.png','fonte-700.woff2','fonte-800.woff2'];
+const CACHE='brincar-v14',ARQ=['./','manifest.webmanifest','icone-192.png','icone-512.png','fonte-700.woff2','fonte-800.woff2'];
 addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('brincar-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

@@ -55,7 +55,7 @@ h1{margin:0;text-align:center;font-size:clamp(30px,8vw,46px);line-height:1.05;fo
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bSkin" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#ffe6d3"/><stop offset="0.6" stop-color="#fbcfb2"/><stop offset="1" stop-color="#e9a987"/></radialGradient><linearGradient id="bHair" x2="0" y2="1"><stop offset="0" stop-color="#fbe7ae"/><stop offset="0.55" stop-color="#e9c878"/><stop offset="1" stop-color="#c79a4c"/></linearGradient><radialGradient id="bHelm" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#fff0a0"/><stop offset="0.45" stop-color="#ffcb2b"/><stop offset="1" stop-color="#e39a10"/></radialGradient><linearGradient id="bPolo" x2="0" y2="1"><stop offset="0" stop-color="#3fa583"/><stop offset="1" stop-color="#1c6b52"/></linearGradient><radialGradient id="bBola" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb35c"/><stop offset=".55" stop-color="#ee7a22"/><stop offset="1" stop-color="#b9480f"/></radialGradient><clipPath id="bWin"><path d="M181 -8H223Q229 -8 231 -2L246 61H181Z"/></clipPath></defs></svg>
 <main id="home">
 <svg class="land" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110Q90 20 210 90Q300 142 400 96V300H0Z" fill="#9adf7c"/><path d="M0 170Q130 90 260 160Q330 198 400 178V300H0Z" fill="#6fc95a"/><path d="M0 240Q150 180 400 235V300H0Z" fill="#4fb04a"/></svg>
-<div><h1>Hora de brincar</h1><nav id="grid"></nav><small id="ver">v13</small></div>
+<div><h1>Hora de brincar</h1><nav id="grid"></nav><small id="ver">v14</small></div>
 </main>
 
 <style>
@@ -931,6 +931,8 @@ for(const v of['contextmenu','gesturestart','dblclick','selectstart'])addEventLi
 addEventListener('touchmove',e=>{if(!$('#play').hidden)e.preventDefault()},{passive:false});
 }
 </script>
+<script>/* app instalado: sempre em pé, mesmo girando o aparelho (no navegador comum o Chrome não deixa, e segue como antes) */
+{const pe=()=>{try{screen.orientation.lock('portrait').catch(()=>{})}catch(e){}};pe();addEventListener('pointerup',pe,{once:true});document.addEventListener('visibilitychange',()=>document.hidden||pe())}</script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
