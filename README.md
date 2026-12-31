@@ -1,6 +1,6 @@
 # Hora de brincar
 
-Coletânea de 15 jogos de toque para crianças pequenas, em português: Bombeiro, Corrida, Cozinha, Rosto, Cesta, Pescaria, Frutas, Letras, Bolhas, Fazendinha, Cadê?, Pintar, Música, Comidinha e Formas.
+Coletânea de 13 jogos de toque para crianças pequenas, em português: Bombeiro, Corrida, Cozinha, Rosto, Cesta, Pescaria, Frutas, Letras, Bolhas, Cadê?, Pintar, Comidinha e Formas.
 
 Sem anúncios, sem compras e sem coleta de dados. Funciona sem internet depois da primeira abertura.
 
