@@ -55,7 +55,7 @@ h1{margin:0;text-align:center;font-size:clamp(30px,8vw,46px);line-height:1.05;fo
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bSkin" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#ffe6d3"/><stop offset="0.6" stop-color="#fbcfb2"/><stop offset="1" stop-color="#e9a987"/></radialGradient><linearGradient id="bHair" x2="0" y2="1"><stop offset="0" stop-color="#fbe7ae"/><stop offset="0.55" stop-color="#e9c878"/><stop offset="1" stop-color="#c79a4c"/></linearGradient><radialGradient id="bHelm" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#fff0a0"/><stop offset="0.45" stop-color="#ffcb2b"/><stop offset="1" stop-color="#e39a10"/></radialGradient><linearGradient id="bPolo" x2="0" y2="1"><stop offset="0" stop-color="#3fa583"/><stop offset="1" stop-color="#1c6b52"/></linearGradient><radialGradient id="bBola" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffb35c"/><stop offset=".55" stop-color="#ee7a22"/><stop offset="1" stop-color="#b9480f"/></radialGradient><clipPath id="bWin"><path d="M181 -8H223Q229 -8 231 -2L246 61H181Z"/></clipPath></defs></svg>
 <main id="home">
 <svg class="land" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110Q90 20 210 90T400 60V300H0Z" fill="#9adf7c"/><path d="M0 170Q130 90 260 160T400 140V300H0Z" fill="#6fc95a"/><path d="M0 240Q150 180 400 235V300H0Z" fill="#4fb04a"/></svg>
-<div><h1>Hora de brincar</h1><nav id="grid"></nav><small id="ver">v9</small></div>
+<div><h1>Hora de brincar</h1><nav id="grid"></nav><small id="ver">v10</small></div>
 </main>
 
 <style>
@@ -768,12 +768,12 @@ function pescaria(){
   const novoAmb=(k,x)=>{const d=pick([-1,1]);return{k,e:grupo(k,'pa'),x:x??(d>0?w+TAM*MAR[k].z*.05:-TAM*MAR[k].z*.05),d,y:R(ws+(h-ws)*.2,h*.9),v:R(18,46)*(w/500+.4),p:R(0,7)}};
   const respinga=(x,n=8)=>{noise(.22,1300,Math.min(.8,.25+n*.03));noise(.3,2600,.25,.05);burst(x,ws,n,['#fff','#bfeaff','#7fd3ff'],160+n*16)};
   const lanca=x=>{st='lanca';pid=null;alvoTh=58;tp=0;const a=T();an3={x0:a[0],y0:a[1],x1:Math.max(w>h?w*.38:w*.52,Math.min(w*.9,x)),t:0};noise(.3,1700,.3);tone([[0,300],[.25,700]],{vol:.14})};
-  function chama(){ // escolhe quem vem morder; todos aparecem antes de repetir
+  function chama(){if(st!=='pausa2'||!fisga)return; // escolhe quem vem morder; todos aparecem antes de repetir
     if(!prox.length)prox=mix(MK.filter(k=>!pega.has(k)));const k=prox.pop()||pick(MK),dir=fisga.x<w*.6&&Math.random()<.6?1:-1; // 1 = vem da direita, olhando para a esquerda
     const c={k,d:dir,a:0,x:dir>0?w+TAM*.06:-TAM*.06,y:fisga.y+R(-20,60),p:R(0,7)};c.x0=c.x;c.y0=c.y;c.t=0;c.T=1.5+MAR[k].z*.9;c.e=grupo(k,'ps');cur=c;st='vem'}
   function sai(){st='alto';const m=MAR[cur.k];Q('pc').append(cur.e);cur.t=0;cur.x0=cur.x;cur.y0=ws;cara(m.z>.6?'b':'a');alvoTh=m.z>.45?20:38;respinga(cur.x,m.z>.6?30:m.z>.3?16:8);if(m.z>.6)later(()=>respinga(fisga.x+w*.05,22),180);S.ok();if(cur.k==='golfinho')for(let i=0;i<4;i++)tone([[0,1500+i*200],[.1,2600],[.16,1800]],{vol:.13,at:.2+i*.17});else if(m.z>.6)tone([[0,120],[.3,190],[.9,110]],{type:'sawtooth',vol:.4,filt:700});pega.add(cur.k);mostra();burst(w/2,h*.3,m.z>.6?26:12)}
   function fim(){respinga(cur.x,MAR[cur.k].z>.6?28:10);cur.e.remove();cur=null;fisga=null;cara('a');Q('pb').innerHTML='';alvoTh=-32;st='pausa';
-    if(pega.size>=MK.length){party();later(party,1400);const f=add(`<div class="fes alto"><i></i><svg viewBox="-54 8 308 340">${FULL(ROSTO)}</svg></div>`);later(()=>f.classList.add('sai'),4000);later(()=>{f.remove();pega.clear();prox=[];mostra();st='pronto'},4450)}else later(()=>st='pronto',450)}
+    if(pega.size>=MK.length){party();later(party,1400);const f=add(`<div class="fes alto"><i></i><svg viewBox="-54 8 308 340">${FULL(ROSTO)}</svg></div>`);later(()=>f.classList.add('sai'),4000);later(()=>{f.remove();pega.clear();prox=[];mostra();if(st==='pausa')st='pronto'},4450)}else later(()=>{if(st==='pausa')st='pronto'},450)}
   const puxa=d=>{if(st!=='mordeu')return;const z=MAR[cur.k].z;prog+=d/(h*(.1+z*.42));tk+=d;if(tk>h*.02){tk=0;noise(.03,2600,.35);if(z>.6&&Math.random()<.25)respinga(fisga.x,6)}};
   pad.addEventListener('pointerdown',e=>{if(pid!==null)return;pid=e.pointerId;gx=e.clientX;gy=e.clientY;if(st==='mordeu'){puxa(h*.045);tp=performance.now()}else tp=performance.now()});
   pad.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const x=e.clientX,y=e.clientY,d=Math.hypot(x-gx,y-gy);
