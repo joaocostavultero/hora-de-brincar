@@ -6,4 +6,4 @@ Sem anúncios, sem compras e sem coleta de dados. Funciona sem internet depois d
 
 **Instalar no celular (Android):** abra o site no Chrome, toque no menu de três pontinhos e em "Instalar app" ou "Adicionar à tela inicial".
 
-Sons dos animais: gravações em domínio público (CC0); a origem está anotada no `index.html`. Fonte: Baloo 2 (SIL Open Font License).
+Sons: gravações em domínio público (CC0); a origem está anotada no `index.html`. Fonte: Baloo 2 (SIL Open Font License).
